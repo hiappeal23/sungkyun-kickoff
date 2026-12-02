@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성균지능 마케팅 킥오프</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 서포터즈가 노트북으로 편하게 스크롤하며 읽는 온보딩 웹페이지. 친절하고 가볍게.
+   IDEA: 성균지능 포스터의 네이비·골드 표지를 이어받은 행사 안내 사이트.
+   PICTURE: 첫 화면의 220명 목표와 7주 캠페인 트랙, 행사 개요의 포스터.
+   COLOUR and TYPE: 포스터 네이비 #0f2447, 골드 #e2bd6b, 강조 레드 한 곳. Noto Sans KR.
+   LAYOUT: 상단 고정 바 → 네이비 표지 → 연회색 바탕 위 흰 카드 섹션, 넓은 여백. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f9,#0a1427);--card:light-dark(#ffffff,#111f38);--ink:light-dark(#17223a,#e9eef6);
+--sub:light-dark(#5f6b80,#a2aec2);--line:light-dark(#e4e8ef,#22324e);--soft:light-dark(#eef1f6,#16264a);
+--navy:#0f2447;--navy2:#0a1a36;--gold:#e2bd6b;--goldtx:light-dark(#8c6a1f,#e2bd6b);--goldbg:light-dark(#fbf4e3,#2a2414);
+--red:#d63a2f;--redbg:light-dark(#fdeeed,#2c1615);--r:16px;--sh:light-dark(0 1px 2px #17223a0d,0 0 0 #0000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:.3em 0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:64px}
+.label{display:inline-block;font-size:14px;font-weight:700;color:var(--goldtx);margin-bottom:10px}
+.lead{color:var(--sub);max-width:62ch;margin:12px 0 32px;font-size:17px}
+.small{font-size:14px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.g2,.g3,.g4{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.g4{grid-template-columns:minmax(0,1fr)}}
+.prop{font-size:12px;font-weight:700;color:var(--red);background:var(--redbg);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.note{background:var(--goldbg);border-radius:12px;padding:18px 20px;margin-top:20px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* 상단 바 */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-weight:800;white-space:nowrap;font-size:16px}.logo span{color:var(--gold)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14.5px;color:#c9d3e6;padding:8px 11px;border-radius:8px;min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a.on{color:#fff;background:#ffffff1a}
+@media(max-width:760px){.bar .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.nav{margin-left:0;width:100%;padding-bottom:6px}}
+
+/* 표지 */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#24477f 0%,transparent 60%),var(--navy);color:#eaf0f8;padding:clamp(48px,7vw,88px) 0 clamp(56px,7vw,88px)}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid #e2bd6b80;color:var(--gold);border-radius:30px;padding:5px 14px;font-size:13.5px;font-weight:700}
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;color:#fff;margin:20px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.l{color:#c3cde0;max-width:58ch;font-size:17.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:14px;padding:18px}
+.stat b{display:block;font-size:clamp(24px,3vw,30px);font-weight:800;color:#fff;white-space:nowrap;line-height:1.2}
+.stat span{font-size:14px;color:#a9b6cd}
+.stat.goal b{color:var(--gold)}
+.track{margin-top:16px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:14px;padding:18px}
+.track .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#a9b6cd;margin-bottom:12px}
+.track .h b{color:#fff}
+.weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk{font-size:13px;color:#c3cde0;border-top:3px solid #33558c;padding-top:8px}
+.wk.now{border-color:var(--gold)}.wk.ev{border-color:var(--red)}
+.wk b{display:block;color:#fff;font-size:13.5px;margin-bottom:4px;white-space:nowrap}
+.wk i{display:block;font-style:normal;line-height:1.45;margin-bottom:3px}
+.wk i.x{color:var(--gold);font-weight:700}.wk i.e{color:#ff8a80;font-weight:700}
+@media(max-width:700px){.weeks{grid-template-columns:minmax(0,1fr)}.wk{display:grid;grid-template-columns:84px minmax(0,1fr);border-top:0;border-left:3px solid #33558c;padding:4px 0 4px 12px}.wk.now{border-left-color:var(--gold)}.wk.ev{border-left-color:var(--red)}.wk i{display:inline}.wk i+i::before{content:" · ";color:#6f83a6}}
+
+/* 자기소개 */
+.q .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.q p{color:var(--sub);font-size:15.5px;margin-top:6px}
+
+/* 행사 개요 */
+.ev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:860px){.ev{grid-template-columns:minmax(0,1fr)}}
+.poster{position:sticky;top:84px}
+.poster img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:0 12px 32px #0f244733}
+@media(max-width:860px){.poster{position:static;max-width:440px;margin:0 auto}}
+.info{display:grid;gap:0}
+.info div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.info div:last-child{border:0}
+.info dt{font-weight:700;color:var(--sub);font-size:15px}.info dd{margin:0}
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.prog li:last-child{border:0}
+.prog time{font-weight:700;font-size:14.5px;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog span{display:block;font-size:14px;color:var(--sub)}
+.prog .key{color:var(--red);font-size:12px;font-weight:700;margin-left:6px}
+.prog li.hl{background:var(--goldbg);border-radius:8px;padding-inline:8px;margin-inline:-8px}
+.prog em.rd{font-style:normal;color:var(--red)}
+.ok{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.part{font-size:13px;font-weight:700;color:var(--goldtx);margin:16px 0 2px}
+.datewarn{background:var(--redbg);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
+
+/* 목표 */
+.ms .card{position:relative;overflow:hidden}
+.ms .num{font-size:40px;font-weight:800;line-height:1.1}.ms .num small{font-size:16px;color:var(--sub);font-weight:500;margin-left:4px}
+.ms .d{font-weight:700;color:var(--goldtx)}
+.ms .meter{height:8px;background:var(--soft);border-radius:4px;margin:14px 0 12px}.ms .meter i{display:block;height:100%;border-radius:4px;background:var(--navy)}
+:root[data-theme=dark] .ms .meter i{background:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ms .meter i{background:var(--gold)}}
+
+/* 서포터즈 */
+.tabs{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15.5px;font-weight:700;border:0;background:transparent;color:var(--sub);border-radius:9px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0f244722}
+.tabs button small{font-weight:500;margin-left:4px}
+.ben .card{padding:22px}
+.ben h3{font-size:16.5px;margin-bottom:6px}
+.ben p{color:var(--sub);font-size:15px}
+.ben .card.hi{background:var(--navy);border-color:var(--navy);color:#fff}.ben .card.hi p{color:#c3cde0}.ben .card.hi h3{color:var(--gold)}
+.docs figure{margin:0}.docs img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}.docs figcaption{font-size:14.5px;color:var(--sub);margin-top:10px}.docs figcaption b{display:block;color:var(--ink);font-size:16px}
+.crit{border-left:4px solid var(--red);background:var(--redbg);border-radius:6px;padding:16px 20px;margin-top:18px}
+
+/* 서약 */
+.pl label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15.5px}
+.pl label:last-child{border:0}
+.pl input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#0f2447}
+.sign{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+input[type=text]{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px;width:min(260px,100%)}
+button.btn{font:inherit;font-size:15px;font-weight:700;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+button.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme=dark] button.btn:not(.ghost){background:var(--gold);color:var(--navy)}
+.prog-p{height:8px;background:var(--soft);border-radius:4px;flex:1 1 160px;max-width:260px}.prog-p i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
+
+/* 일정 */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:111px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:32px;padding:10px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:105px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--navy)}
+.tl li.ev::before{background:var(--red);border-color:var(--red)}.tl li.ad::before{border-color:var(--gold)}
+.tl .d{font-weight:800;text-align:right;padding-top:10px;font-size:15.5px;font-variant-numeric:tabular-nums}
+.tl .card{padding:14px 18px}
+.tl .card p{font-size:14px;color:var(--sub);margin-top:2px}
+@media(max-width:560px){.tl::before{left:7px}.tl li{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:28px}.tl li::before{left:1px;top:6px}.tl .d{text-align:left;padding:0}}
+
+/* 예산 */
+.bud .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 96px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.bud .row:last-child{border:0}
+.bud .row p{font-size:14px;color:var(--sub)}
+.bud .bar2{height:12px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.bud .bar2 em{position:absolute;inset:0 auto 0 0;background:var(--gold);opacity:.6;border-radius:6px}
+.bud .bar2 span{position:absolute;inset:0 auto 0 0;background:var(--navy);border-radius:6px}
+.bud .amt{font-weight:800;text-align:right;white-space:nowrap}
+@media(max-width:600px){.bud .row{grid-template-columns:minmax(0,1fr) auto}.bud .bar2{grid-column:1/-1;order:3}}
+
+/* 범위 */
+.sc .card{display:flex;flex-direction:column}
+.sc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.sc .when{font-size:13px;font-weight:700;color:var(--goldtx);background:var(--goldbg);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.sc ul{margin:0;padding-left:1.1em;font-size:15px;color:var(--sub)}.sc li{margin:4px 0}
+.sc .own{margin-top:auto;padding-top:14px;font-size:14px;color:var(--sub);border-top:1px dashed var(--line);margin-top:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:20px}
+summary{cursor:pointer;padding:18px 22px;font-weight:700;min-height:44px}
+details .in{padding:0 22px 22px}
+pre{background:var(--soft);border-radius:12px;padding:18px;font:15px/1.7 "Noto Sans KR",sans-serif;white-space:pre-wrap;margin:0 0 12px;overflow-x:auto}
+
+/* CRM */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps .card{padding:20px}
+.steps .when{font-weight:800;font-size:17px}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.ch span{font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 10px}
+.ch .m{background:light-dark(#e6eefc,#1b2f57);color:light-dark(#1d4ea0,#a9c4f5)}.ch .s{background:var(--goldbg);color:var(--goldtx)}
+.steps p{font-size:14.5px;color:var(--sub)}
+.steps .why{font-size:13px;font-weight:700;color:var(--ink);margin-top:10px}
+
+footer{background:var(--navy);color:#a9b6cd;font-size:14px;padding:36px 0}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <div class="logo">성균지능 <span>마케팅 킥오프</span></div>
+  <nav class="nav" aria-label="섹션" id="nav">
+    <a href="#intro">자기소개</a><a href="#event">행사 개요</a><a href="#goal">목표</a><a href="#supporters">서포터즈 혜택</a><a href="#pledge">서약서</a><a href="#schedule">일정</a><a href="#budget">비용</a><a href="#scope">마케팅 범위</a><a href="#crm">CRM</a><a href="#collect">받을 것</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="chip">12/4 서포터즈 온보딩 · 성균지능 AI 메이커스데이 2027</span>
+  <h1>7주 동안 재직자 <em>220명</em>을 함께 모아요</h1>
+  <p class="l">오늘은 서로 잘하는 마케팅을 나누고, 행사와 목표·일정·예산·역할을 맞춘 다음 서약서와 계정 정보를 받고 마칩니다.</p>
+  <div class="stats">
+    <div class="stat goal"><b>220명</b><span>신청 목표</span></div>
+    <div class="stat"><b id="dday">1/16 (토)</b><span>행사일 · 12:30–17:00</span></div>
+    <div class="stat"><b>80~100만원</b><span>마케팅 비용</span></div>
+    <div class="stat"><b>1만원</b><span>보증금 · 당일 현장 반환</span></div>
+  </div>
+  <div class="track">
+    <div class="h"><span><b>7주 캠페인 트랙</b> · 12/7 – 1/23</span><span>주관 성균관대학교 서울앵커사업단 · 운영 PHYSICBOX</span></div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+</div></div>
+
+<main>
+<section id="intro"><div class="wrap">
+  <span class="label">01 자기소개</span>
+  <h2>각자 잘하는 마케팅부터 이야기해요</h2>
+  <p class="lead">한 사람당 2분. 네 가지를 차례로 답하면, 마지막 답으로 마케팅 범위 담당을 바로 나눕니다.</p>
+  <div class="g4 q">
+    <div class="card"><div class="n">1</div><h3>어떤 과정을 거쳤나요?</h3><p>이름, 소속, 들었던 교육·과정을 한 줄로.</p></div>
+    <div class="card"><div class="n">2</div><h3>주로 무엇을 했나요?</h3><p>광고 집행, 콘텐츠 제작, 계정 운영, 데이터 분석처럼 직접 해 본 일.</p></div>
+    <div class="card"><div class="n">3</div><h3>무엇을 잘할 수 있나요?</h3><p>결과물이나 수치가 있으면 함께. 메타 광고 관리자, GA4, 캔바 같은 툴도 좋아요.</p></div>
+    <div class="card"><div class="n">4</div><h3>이번에 맡고 싶은 일은?</h3><p><a href="#scope">마케팅 범위</a> 중 1·2순위, 그리고 1/16 현장 참여 가능 여부.</p></div>
+  </div>
+</div></section>
+
+<section id="event" style="background:var(--card)"><div class="wrap">
+  <span class="label">02 행사 개요</span>
+  <h2>AI 교육, 듣고 끝내지 말고 직접 만들고 업무에 활용하세요</h2>
+  <p class="lead">강연만 듣는 포럼이 아니라, 재직자가 AI로 내 업무 결과물 2개를 직접 만들고 그 자리에서 공유하는 메이커스데이입니다. 광고 문구도 이 차이에서 출발해요.</p>
+  <div class="ev">
+    <div class="poster">
+      <img src="poster.jpg" width="1080" height="1920" alt="성균지능 AI 메이커스데이 2027 포스터: 2027년 1월 16일 건대 메가스팟, 1부 듣기·2부 만들기·3부 공유 프로그램과 참가 대상 안내">
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="card">
+        <h3 style="margin-bottom:6px">기본 정보 <span class="small" style="font-weight:500">· 2차 기획안 기준</span></h3>
+        <dl class="info" style="margin:0">
+          <div><dt>일시</dt><dd>2027년 1월 16일(토) · 12:30–17:00 (4시간 30분)<span class="ok">확정</span><br><span class="small">12:00 등록 시작</span></dd></div>
+          <div><dt>장소</dt><dd>건대 메가스팟 · 1안 1호점 / 2안 2호점<br><span class="small">서울 4곳 현장 답사 후 압축 · 대관료 20% 사전 결제 시 예약 확정</span></dd></div>
+          <div><dt>키노트</dt><dd>김정현 센터장</dd></div>
+          <div><dt>대상</dt><dd>기업 재직자 &amp; 실무 책임자 (임원, 팀장 등)</dd></div>
+          <div><dt>실습 환경</dt><dd>3가지 안 검토 중<span class="prop">결정 필요</span><br><span class="small">1안 Claude API + 피직박스 실습 사이트 · 2안 개인별 1개월 결제 · 3안 Gemini·GPT 등 대체 LLM</span></dd></div>
+          <div><dt>보증금</dt><dd>1만원 사전 결제 → 당일 현장에서 현금 1만원 즉시 반환<span class="prop">신규</span></dd></div>
+          <div><dt>스태프</dt><dd>현장 약 15~20명 (PHYSICBOX 약 10명 + 대학생 서포터즈 5~10명)</dd></div>
+          <div><dt>다과</dt><dd>200명 기준 핑거푸드 9종 · 1,760개 + 음료 · 호가호 도장송편 200개 · 생화 프리미엄 연출</dd></div>
+          <div><dt>함께 준비</dt><dd>메이커스 데이 홈페이지 제작 · 성균지능 영상 · 후원사·협력사 공동 모집</dd></div>
+          <div><dt>결과물</dt><dd>AI 영상 스토리보드(이미지 포함) 1개 · 업무 자동화 결과물 1개</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:4px">타임테이블</h3>
+        <p class="small">12:30–17:00 원데이 · <b style="color:var(--red)">빨간 글씨</b>는 이벤트·만족도 조사</p>
+        <div class="part">사전</div>
+        <ol class="prog">
+          <li><time>12:00–12:30</time><div>등록 · LLM 실습 계정 로그인 확인<span>명찰 · 보증금 1만원 현금 반환 · 구글 로그인·승인</span></div></li>
+        </ol>
+        <div class="part">1부 · 듣기</div>
+        <ol class="prog">
+          <li><time>12:30–12:40</time><div>개회 · 오늘의 결과물/후기 이벤트 안내<span>만들 것 2개와 공유 방식(따봉·심사)을 먼저 알림 <em class="rd">+ 후기 이벤트 안내 (인스타 팔로우/태그 유도)</em></span></div></li>
+          <li><time>12:40–12:50</time><div>사업단 소개 · 성균지능 출범<span>서울 앵커 사업단 대표 재직자 프로그램 선언</span></div></li>
+          <li><time>12:50–13:00</time><div>오프닝 필름 · 성균지능 영상<span>필요성·차별성·참가 자부심</span></div></li>
+          <li><time>13:00–13:40</time><div>키노트 · 김정현 센터장<span>재직자가 2027년에 준비할 것</span></div></li>
+          <li><time>13:40–14:05</time><div>AI 영상 전문가 강연 (KRAY)<span>수상작 제작 과정으로 보는 AI 영상 기획</span></div></li>
+        </ol>
+        <div class="part">2부 · 만들기</div>
+        <ol class="prog">
+          <li><time>14:05–14:45</time><div>AI 영상 기획·제작 실습<span>스토리보드 제출 → 심사위원 점수</span></div></li>
+          <li><time>14:45–14:55</time><div>휴식<span>다과·도장송편 · 결과물 둘러보기 · <em class="rd">1차 만족도 조사</em></span></div></li>
+          <li><time>14:55–15:25</time><div>피지컬 AI 디지털 트윈 이론/시연<span>이론과 직접 보여 주는 30분</span></div></li>
+          <li><time>15:25–16:05</time><div>AI 업무 자동화 실습<span>내 업무 1개 자동화 → 좋아요 시상식</span></div></li>
+        </ol>
+        <div class="part">3부 · 공유</div>
+        <ol class="prog">
+          <li class="hl"><time>16:05–16:30</time><div>★ 결과물 공유 쇼케이스 · 시상<b class="key">KEY</b><span>오늘의 핵심 · TOP 작품 발표 · <em class="rd">2차 만족도 조사</em></span></div></li>
+          <li><time>16:30–17:00</time><div>포토 타임 · AI Business Networking<span>배치 전환 10분 후 섹션 대화 20분 · 명함 교환 — 기업별 담당자 소개, AI로 먼저 풀고 싶은 문제 토론 및 협업 네트워킹</span></div></li>
+        </ol>
+        <p class="small" style="margin-top:12px">1호점 대관 10:00–17:00(같은 날 18:00 다음 대관)에 맞춰 1차안 13:00–17:40을 30분 앞당기고 4시간 30분으로 정리했어요.</p>
+      </div>
+      <div class="note"><b>광고에 쓸 포인트</b> — 4시간 30분 원데이 · 1인 결과물 2개 · 성균관대 서울앵커사업단 주관(모든 홍보물에 표기) · 김정현 센터장 키노트 · 현업 연사진 · 관심사별 네트워킹 · 후기 남기면 프롬프트 지침서 증정. 연사·수상 이력은 서면 확정 후에만 소재에 넣어요.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="goal"><div class="wrap">
+  <span class="label">03 마케팅 목표</span>
+  <h2>신청 220명, 실제 착석 150~200명</h2>
+  <p class="lead">노쇼와 취소를 생각해 좌석보다 넉넉하게 받아요. 220명을 넘으면 대기자로 받고, D-3 불참 회신이 오면 충원합니다.</p>
+  <div class="g3 ms">
+    <div class="card"><div class="d">12/20까지<span class="prop">제안</span></div><div class="num">70<small>명</small></div><div class="meter"><i style="width:32%"></i></div><p class="small">랜딩 오픈 + 메타 1차 테스트. 소재·타깃별 신청당 비용을 확인하는 주간.</p></div>
+    <div class="card"><div class="d">12/31까지<span class="prop">제안</span></div><div class="num">150<small>명</small></div><div class="meter"><i style="width:68%"></i></div><p class="small">12/24 사전 기사, 바이럴 콘텐츠, 레퍼럴 링크로 자연 유입을 더해 좌석 하한선 도달.</p></div>
+    <div class="card"><div class="d">1/9까지<span class="prop">제안</span></div><div class="num">220<small>명</small></div><div class="meter"><i style="width:100%"></i></div><p class="small">메타 2차(리타게팅 포함) 본집행. D-7 안내 메일과 함께 마감, 이후 대기 접수.</p></div>
+  </div>
+  <p class="small" style="margin-top:14px">주차별 숫자는 오늘 같이 정할 초안이에요. 기준은 ‘폼 제출’이 아니라 ‘보증금 결제 완료’입니다.</p>
+</div></section>
+
+<section id="supporters" style="background:var(--card)"><div class="wrap">
+  <span class="label">04 서포터즈 혜택</span>
+  <h2>피직박스 서포터즈에게 이런 걸 드려요</h2>
+  <div class="g3 ben" id="ben" style="margin-top:28px"></div>
+
+  <h3 style="margin:44px 0 6px;font-size:20px">이렇게 받아요 · 예시</h3>
+  <p class="small" style="margin-bottom:16px">이름과 수치는 샘플이에요. 실제 문서에는 각자 한 일과 실제 결과만 들어갑니다.</p>
+  <div class="g3 docs">
+    <figure><img src="cert-a.jpg" width="768" height="1084" alt="활동증명서 예시: 발급번호, 성명·소속·활동명·역할·기간, 수행 내역, 피직박스 대표이사 직인과 담당 PM 서명"><figcaption><b>활동증명서 (A4)</b>발급번호로 진위를 확인할 수 있고, 수행 내역을 숫자로 적어요.</figcaption></figure>
+    <figure><img src="cert-b.jpg" width="770" height="768" alt="성과 카드 예시: Verified PHYSICBOX 표시, 이름, 운영한 광고비·A/B 테스트 소재·보증금 신청 건수"><figcaption><b>성과 카드 (1080×1080)</b>링크드인·인스타·포트폴리오 첫 장용 이미지. 합의한 공개 범위 안의 실제 숫자만.</figcaption></figure>
+    <figure><img src="cert-c.jpg" width="768" height="1084" alt="추천서 예시: 대상·추천인·관계, 구체적 장면 한 단락, 역량표, 레퍼런스 응대 문구와 서명"><figcaption><b>추천서 (A4)</b>구체적 장면 1개 + 역량표 + 레퍼런스 응대 문구. 기준을 넘은 분께.</figcaption></figure>
+  </div>
+
+  <h3 style="margin:44px 0 14px;font-size:20px">추천서는 세 가지 형태로 드려요</h3>
+  <div class="g3">
+    <div class="card"><h3>레퍼런스 체크 응대</h3><p style="color:var(--sub);font-size:15px;margin:6px 0 10px">지원처가 연락할 때 PM이 직접 답해요. 채용 실무에서 가장 믿는 방식이에요.</p><p class="small">조건 · 동의서에 PM 연락처 제공 허용</p></div>
+    <div class="card"><h3>링크드인 공개 추천</h3><p style="color:var(--sub);font-size:15px;margin:6px 0 10px">활동 종료 후 1주 안. 성과 카드·케이스 스터디와 한 화면에 보여요.</p><p class="small">조건 · 본인 링크드인 계정</p></div>
+    <div class="card"><h3>정식 추천서 A4</h3><p style="color:var(--sub);font-size:15px;margin:6px 0 10px">요청하면 7일 안에 발급. 지원 직무에 맞춘 장면 1개 + 역량표 + 서명.</p><p class="small">조건 · 기준 충족자</p></div>
+  </div>
+  <div class="crit"><b>추천 기준 (공고에 미리 공개)</b><br>주간 리포트 7회 중 6회 이상 제출 · 소재 승인 마감 준수 · 케이스 스터디 완성 · 현장 당일 참석</div>
+</div></section>
+
+<section id="pledge"><div class="wrap">
+  <span class="label">05 서약서</span>
+  <h2>함께 지킬 것</h2>
+  <p class="lead">교육 프로그램으로 운영하기 위한 약속과 광고·계정·초상권 원칙이에요. 하나씩 읽고 체크해 보세요. 서명본은 따로 받습니다.</p>
+  <div class="g2 pl">
+    <div class="card"><h3 style="margin-bottom:6px">교육 프로그램으로 운영해요</h3>
+      <label><input type="checkbox"><span>출퇴근 시간·근태는 정하지 않고, 결과물 마감만 둡니다.</span></label>
+      <label><input type="checkbox"><span>성과가 낮아도 불이익이 없습니다.</span></label>
+      <label><input type="checkbox"><span>현금·명단·문의 응대처럼 직원이 해야 할 업무는 맡기지 않습니다.</span></label>
+      <label><input type="checkbox"><span>PM 피드백·학습 일정이 활동 계획서에 들어갑니다.</span></label>
+      <label><input type="checkbox"><span>소재 승인 마감과 주간 리포트(매주 1회)를 지킵니다.</span></label>
+    </div>
+    <div class="card"><h3 style="margin-bottom:6px">광고 · 계정 · 초상권</h3>
+      <label><input type="checkbox"><span>개인 계정에 행사 홍보를 올리면 <b>“서포터즈 활동으로 혜택을 받음”</b>을 표기합니다.</span></label>
+      <label><input type="checkbox"><span>성균관대 명칭·로고가 들어간 소재는 사업단 승인 후 게재합니다.</span></label>
+      <label><input type="checkbox"><span>메타 광고 계정은 회사 비즈니스 관리자 소유. 결제수단 접근 없는 권한만 받고, 활동 종료일에 회수합니다.</span></label>
+      <label><input type="checkbox"><span>지어낸 후기·참가자 수는 쓰지 않습니다. 숫자는 실제값이나 D-day로.</span></label>
+      <label><input type="checkbox"><span>신청자 명단·연락처는 밖으로 내보내지 않고, 현장 촬영물은 참가자 동의 범위 안에서만 씁니다.</span></label>
+    </div>
+  </div>
+  <div class="sign">
+    <input id="pname" type="text" placeholder="이름" aria-label="이름" autocomplete="off">
+    <button id="pall" class="btn ghost" type="button">모두 체크</button>
+    <div class="prog-p" aria-hidden="true"><i id="pbar" style="width:0"></i></div>
+    <span id="pstate" aria-live="polite" style="font-weight:700"></span>
+  </div>
+  <p class="small" style="margin-top:16px">출퇴근 지시나 통제를 받는 노동이 되면 무급 운영이 문제될 수 있어요. 애매하면 노무사에게 한 번 확인합니다. 교통비는 영수증 기준 실비만 드리고, 정액 일당처럼 드리지 않아요.</p>
+</div></section>
+
+<section id="schedule" style="background:var(--card)"><div class="wrap">
+  <span class="label">06 마케팅 일정</span>
+  <h2>12/4 온보딩부터 활동 종료까지</h2>
+  <p class="lead">12/1 메모와 체크리스트의 목표일 기준이에요. 금색 점은 광고 집행, 빨간 점은 행사일입니다.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section id="budget"><div class="wrap">
+  <span class="label">07 마케팅 비용</span>
+  <h2>80~100만원, 작게 테스트하고 잘 되는 곳에 몰아요</h2>
+  <p class="lead">1차에서 소재·타깃을 가려낸 뒤 2차에 집중합니다. 100만원을 모두 광고로 써서 220명을 모으면 신청 1건당 약 4,500원이에요.</p>
+  <div class="card bud" id="bud"></div>
+  <p class="small" style="margin-top:12px">남색은 최소안, 금색은 최대안까지예요. 항목별 금액은 오늘 정할 초안이고, 결제는 회사 카드로만, 지출은 주간 리포트에 함께 적습니다.</p>
+</div></section>
+
+<section id="scope" style="background:var(--card)"><div class="wrap">
+  <span class="label">08 마케팅 범위</span>
+  <h2>어디까지 할까요? 9가지 일</h2>
+  <p class="lead">담당은 자기소개 마지막 질문의 답으로 채웁니다.</p>
+  <div class="g3 sc" id="scopeList"></div>
+  <details>
+    <summary>협찬 콜드메일 초안 보기</summary>
+    <div class="in">
+<pre id="mail">제목: [성균관대 서울앵커사업단 주관] 재직자 AI 행사 협찬 제안 — 성균지능 AI 메이커스데이 2027
+
+안녕하세요, ○○ 담당자님.
+행사 기획·운영사 PHYSICBOX의 ○○○입니다.
+
+2027년 1월 16일(토) 서울 건대 메가스팟에서 성균관대학교 서울앵커사업단이 주관하는
+재직자 AI 교육·실습 행사 ‘성균지능 AI 메이커스데이 2027’을 엽니다.
+기업 재직자와 실무 책임자 150~200명이 AI로 업무 결과물을 직접 만들고 공유하는 자리입니다.
+
+참가자 시상·참여 리워드로 ○○(예: 1개월 이용권, 할인권)을 협찬해 주시면
+아래처럼 노출해 드리려 합니다.
+· 행사 홈페이지·현장 스크린 협찬사 로고
+· 시상 시 브랜드 소개 및 상품 전달
+· 행사 후기 콘텐츠(인스타그램·블로그) 언급
+
+12월 22일까지 회신 주시면 일정에 맞춰 반영하겠습니다.
+편하신 시간에 10분 통화도 좋습니다.
+
+PHYSICBOX ○○○ 드림 · 연락처</pre>
+      <button id="copyMail" class="btn" type="button">메일 초안 복사</button> <span id="copyMsg" class="small" aria-live="polite"></span>
+    </div>
+  </details>
+</div></section>
+
+<section id="crm"><div class="wrap">
+  <span class="label">09 CRM</span>
+  <h2>이메일은 자세히, 문자는 짧고 확실하게</h2>
+  <p class="lead">결제·로그인·준비물 같은 긴 안내는 이메일로, 놓치면 안 되는 알림과 참석 확인은 문자로 보내요. 신청자 1명당 이메일 3회, 문자 4회입니다.</p>
+  <div class="steps" id="steps"></div>
+  <p class="small" style="margin-top:14px">발송 도구·발신번호 등록과 시트에서 발송 대상 뽑는 방식은 담당이 정해지면 따로 맞춰요. 행사 안내 외 홍보 문자를 함께 보낼 땐 광고성 정보 표기 규정을 먼저 확인합니다.</p>
+</div></section>
+
+<section id="collect" style="background:var(--card)"><div class="wrap">
+  <span class="label">10 오늘 받을 것</span>
+  <h2>계정 정보 3가지를 보내 주세요</h2>
+  <p class="lead">권한 세팅용이에요. 비밀번호는 받지 않습니다. 링크드인 추천을 원하면 링크드인 주소도 함께 주세요.</p>
+  <div class="g3">
+    <div class="card"><div class="q"><div class="n">N</div></div><h3>노션 아이디</h3><p class="small" style="margin-top:6px">업무 보드·주간 리포트·소재 승인 페이지 초대용 이메일</p></div>
+    <div class="card"><div class="q"><div class="n">G</div></div><h3>구글 아이디</h3><p class="small" style="margin-top:6px">신청자 시트, GA4·태그매니저 권한, 공유 드라이브 초대용 Gmail</p></div>
+    <div class="card"><div class="q"><div class="n">M</div></div><h3>메타 계정</h3><p class="small" style="margin-top:6px">비즈니스 관리자 초대용 이메일. 결제수단 접근 없는 권한으로 드리고 종료일에 회수해요.</p></div>
+  </div>
+  <details open>
+    <summary>단톡방에 보낼 요청 문구</summary>
+    <div class="in">
+<pre id="ask">안녕하세요! 성균지능 마케팅 서포터즈 권한 세팅을 위해 아래 3가지를 오늘 중으로 보내주세요.
+1) 노션 가입 이메일
+2) 구글 아이디(Gmail)
+3) 메타(페이스북) 계정 이메일 — 비즈니스 관리자 초대용
+※ 비밀번호는 보내지 않습니다. 링크드인 추천을 원하시면 링크드인 주소도 같이 주세요.</pre>
+      <button id="copyAsk" class="btn" type="button">요청 문구 복사</button> <span id="askMsg" class="small" aria-live="polite"></span>
+    </div>
+  </details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  출처: 성균지능 AI 메이커스데이 2027 제안서(2026.11)와 포스터, 실행 일정(12/1 메모·체크리스트), 서포터즈 혜택·추천서·운영 원칙 자료. ‘제안’ 표시는 킥오프에서 확정할 초안이에요. 행사일·장소·연사는 대학 승인과 서면 확정 후 최종 반영합니다.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const weeks=[
+ ['12/7 주',[['x','12/4 온보딩'],['','랜딩·폼 구축'],['','인스타 오픈']]],
+ ['12/14 주',[['x','메타 1차'],['','랜딩 오픈']]],
+ ['12/21 주',[['','협찬 확정'],['','사전 기사']]],
+ ['12/28 주',[['x','메타 2차'],['','바이럴·레퍼럴']]],
+ ['1/4 주',[['x','메타 2차'],['','D-7 메일 1/9']]],
+ ['1/11 주',[['','리허설·리마인드'],['e','행사 1/16']]],
+ ['1/18 주',[['','후기 이벤트'],['','증명서 발급']]]
+];
+const starts=['2026-12-07','2026-12-14','2026-12-21','2026-12-28','2027-01-04','2027-01-11','2027-01-18'];
+const today=new Date();today.setHours(0,0,0,0);
+const dt=s=>new Date(s+'T00:00:00');
+let cur=-1;starts.forEach((s,i)=>{if(today>=dt(s))cur=i});
+$('weeks').innerHTML=weeks.map(([w,it],i)=>`<div class="wk${i===5?' ev':i===cur?' now':''}"><b>${w}</b><div>${it.map(([c,t])=>`<i class="${c}">${t}</i>`).join('')}</div></div>`).join('');
+const ev=Math.round((dt('2027-01-16')-today)/864e5);
+if(ev>=0)$('dday').parentElement.querySelector('span').textContent=`행사일 · D-${ev}`;
+
+const ben=[
+ ['활동증명서','발급번호와 내가 한 일·수치를 담은 공식 증명서. 사업단 공동 명의는 협의 중이에요.',1],
+ ['성과 카드','링크드인·인스타·포트폴리오에 바로 올릴 1080×1080 이미지.',1],
+ ['케이스 스터디','실제 수치·소재·회고(또는 현장 운영 기록)를 1편으로 정리하고 PM이 검수해요.',1],
+ ['추천서','기준을 넘으면 레퍼런스 체크 응대 + 링크드인 추천, A4 추천서는 요청 시.'],
+ ['PM 1:1 피드백','주 1회 30분 + 마지막 최종 리뷰.'],
+ ['성과 수치 공개 범위','지출·신청당 비용 등 어디까지 공개할지 서면으로 합의해요.'],
+ ['세션 참관·네트워킹','행사 세션 참관과 네트워킹에 함께해요.'],
+ ['식사·교통','행사 당일 점심 · 교통비 실비(선택, 영수증 기준).'],
+ ['다음 기회','유급 프로젝트·차기 행사가 생기면 우선 연락드려요. (약속은 아니에요)']
+];
+$('ben').innerHTML=ben.map(([t,d,h])=>`<div class="card${h?' hi':''}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const sch=[
+ ['12/4','','마케팅 서포터즈 온보딩','자기소개, 역할 배정, 동의서 준비 · 박연제 PM · 총괄 PM'],
+ ['12/13','','홈페이지 기획·구축','참가 신청 동선 확인 · 마케팅 PM · 홈페이지 담당'],
+ ['12/14–20','ad','1차 광고 집행','메타 중심, Threads·블로그 등 채널 연계 · 박연제 PM'],
+ ['12/22','','후원·협찬 확정','노출 범위 확인 · 박연제 PM · 총괄 PM'],
+ ['12/24','','사전 기사 발행 목표','피직박스 · 박연제 PM'],
+ ['12/28–1/9','ad','2차 광고 집행 <span class="prop">제안</span>','1차 성과 좋은 소재 집중 + 방문자 리타게팅 · 퍼포먼스 서포터즈'],
+ ['12/31–1/8','','실습 사이트·결과물 플랫폼 점검','교안 수합 · 200명 부하 테스트 · 피직박스 · 개발 담당'],
+ ['1/2','','현수막·배너 디자인 발주','박연제 PM · 출력 담당 확인'],
+ ['1/9·13·15','','CRM 발송','D-7 이메일 · D-3 문자 · D-1 참석 확인'],
+ ['1/13','','리허설','스태프 역할표 배포 · 보조 강사 리허설 · 플랫폼 현장 테스트'],
+ ['1/16','ev','행사 운영 및 철수','피직박스 · 박연제 PM'],
+ ['1/23','','활동 종료','후기 이벤트 · 케이스 스터디 마감 · 활동증명서 발급 · 메타 권한 회수']
+];
+$('tl').innerHTML=sch.map(([d,c,t,s])=>`<li class="${c}"><div class="d">${d}</div><div class="card"><b>${t}</b><p>${s}</p></div></li>`).join('');
+
+const bud=[
+ ['메타 1차 · 테스트','12/14–20 · 소재 3~4종 × 타깃 2개',20,25],
+ ['메타 2차 · 본집행','12/28–1/9 · 잘 된 소재 + 리타게팅',40,50],
+ ['그 밖의 매체','Threads·링크드인 부스팅 등',10,15],
+ ['예비비','레퍼럴 리워드·협찬 보완·추가 소재',10,10]
+];
+$('bud').innerHTML=bud.map(([n,d,a,b])=>`<div class="row"><div><b>${n}</b><p>${d}</p></div><div class="bar2" role="img" aria-label="${a}~${b}만원"><em style="width:${b*2}%"></em><span style="width:${a*2}%"></span></div><div class="amt">${a===b?a:a+'~'+b}만원</div></div>`).join('')
+ +`<div class="row"><div><b>합계</b></div><div></div><div class="amt">80~100만원</div></div>`;
+
+const scope=[
+ ['랜딩페이지 구축','12/13',['Google Ads·GA4·태그매니저 연동 (+ 메타 픽셀 제안)','랜딩 안에 블로그 구축','신청 폼: 성함·회사명·연락처·이메일','폼 → 구글 시트 명단 자동 연동','보증금 1만원 사전 결제 안내 (당일 현장 반환)']],
+ ['메타 광고 1차·2차 + 그 밖의 매체','12/14~',['1차: 소재·타깃 테스트','2차: 예산 재배분 + 리타게팅','Threads·링크드인 등 보조 매체','주간 리포트에 지출·신청당 비용']],
+ ['바이럴 콘텐츠','상시',['블로그·인스타그램·링크드인 원고','연사·프로그램·결과물 2개를 소재로','후기·수치는 실제값, 서포터즈 표기']],
+ ['지인 추천 레퍼럴 링크','12/14~',['사람별 UTM 링크 발급','폼 추천인 항목 → 시트에서 집계','리워드는 예비비 안에서']],
+ ['인스타그램 계정 운영','12/7~',['성균지능 계정 개설·운영','#성균지능 #AI메이커스데이','D-day·연사 소개·티저 업로드']],
+ ['현장 운영','1/13 · 1/16',['참여 여부 오늘 확인','등록·헬프데스크·포토·네트워킹 안내','현금·명단 관리는 직원 담당']],
+ ['협찬 컨택 · 콜드메일','12/22',['티로 1개월 무료권','클래스101·패스트캠퍼스 할인권','패스트파이브 입주 6개월 할인','디저트·식음료·선물 가능 업체']],
+ ['CRM 마케팅','접수~D-1',['이메일 + 문자 병행','접수 확인 · D-7·D-3 리마인드','D-1 참석 확인 → 대기자 충원']],
+ ['성과 측정 · 리포트','매주',['GA4·메타·시트 숫자를 주간 리포트 1장으로','신청·입금·채널별 유입·신청당 비용','케이스 스터디의 근거 자료']]
+];
+$('scopeList').innerHTML=scope.map(([t,w,l])=>`<div class="card"><div class="top"><h3>${t}</h3><span class="when">${w}</span></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="own">담당 · </div></div>`).join('');
+
+const steps=[
+ ['접수 즉시','ms','접수 확인 · 보증금 1만원 사전 결제 방법과 기한 · 당일 현장 현금 반환 안내','결제 유도'],
+ ['입금 확인 시','s','참가 확정 · 일시·장소 한 줄','확정 인지 (제안)'],
+ ['D-7 · 1/9','m','실습 LLM 접속 방법 · 노트북·명함 지참 · 오시는 길','실습 준비'],
+ ['D-3 · 1/13','s','리마인드 · 불참이면 회신 요청','대기자 충원'],
+ ['D-1 · 1/15','ms','참석 확인 회신(1 참석 / 2 불참) · 12:00 등록 · 실습 계정 접속 확인','최종 인원 확정']
+];
+$('steps').innerHTML=steps.map(([w,c,d,y])=>`<div class="card"><div class="when">${w}</div><div class="ch">${c.includes('m')?'<span class="m">이메일</span>':''}${c.includes('s')?'<span class="s">문자</span>':''}</div><p>${d}</p><div class="why">${y}</div></div>`).join('');
+
+const boxes=[...document.querySelectorAll('.pl input[type=checkbox]')];
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;$('pbar').style.width=(n/boxes.length*100)+'%';
+ $('pstate').textContent=n===boxes.length?`${$('pname').value.trim()||'서포터즈'}님, 모두 확인했어요`:`${n} / ${boxes.length}`;};
+boxes.forEach(b=>b.addEventListener('change',upd));$('pname').addEventListener('input',upd);
+$('pall').addEventListener('click',()=>{boxes.forEach(b=>b.checked=true);upd();});upd();
+
+const copy=(src,msg)=>async()=>{try{await navigator.clipboard.writeText($(src).textContent);$(msg).textContent='복사했어요';}catch(e){$(msg).textContent='복사가 막혔어요. 텍스트를 직접 선택해 주세요';}};
+$('copyMail').addEventListener('click',copy('mail','copyMsg'));
+$('copyAsk').addEventListener('click',copy('ask','askMsg'));
+
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
